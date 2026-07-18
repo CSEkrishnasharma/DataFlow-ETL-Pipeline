@@ -1,0 +1,7 @@
+requests==2.32.3
+python-dotenv==1.0.1
+pandas==2.2.2
+snowflake-connector-python==3.11.0
+dbt-snowflake==1.8.3
+streamlit==1.37.1
+apache-airflow==2.9.3

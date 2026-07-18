@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw
+    database: STOCK_PIPELINE
+    schema: RAW
+    tables:
+      - name: stock_prices_raw
+        description: "Raw stock price payloads landed from Alpha Vantage via COPY INTO."
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 30, period: hour}
+          error_after: {count: 48, period: hour}
+        columns:
+          - name: raw_data
+            description: "VARIANT column holding the full JSON record for one symbol/date."

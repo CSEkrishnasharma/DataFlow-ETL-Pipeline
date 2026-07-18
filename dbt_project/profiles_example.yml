@@ -1,0 +1,17 @@
+# Copy this to ~/.dbt/profiles.yml (NOT into the repo) and fill in your values,
+# or rely entirely on the environment variables shown below — which is what
+# the GitHub Actions CI workflow does via secrets.
+
+stock_pipeline:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORM_ROLE') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'STOCK_PIPELINE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'ETL_WH') }}"
+      schema: "STAGING"       # dbt appends model-level +schema on top of this
+      threads: 4
